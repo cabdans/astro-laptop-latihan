@@ -835,6 +835,16 @@ const hargaJuta = (h: string): number | null => {
 };
 const fmtJuta = (v: number) => (Math.round(v * 10) / 10).toString().replace('.', ',');
 
+/* Status discontinued dibaca langsung dari prop di halaman review,
+   jadi cukup ditandai sekali di file review-nya. */
+const halamanReview = import.meta.glob('./review/*/*.astro', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const slugDiscontinued = new Set(
+  Object.entries(halamanReview)
+    .filter(([, isi]) => /^\s*discontinued(=\{true\})?\s*$/m.test(isi))
+    .map(([path]) => path.replace('./review/', '').replace('.astro', ''))
+);
+const tampilHarga = (h: string) => (/\d/.test(h) || /[a-z]/i.test(h) ? h.trim() : 'Harga belum ada');
+
 const urutanKategori = ['Budget', 'Produktivitas', 'Gaming', 'High Gaming', 'Ultrabook'];
 const keteranganKategori: Record<string, string> = {
   'Budget':        'Kuliah, dokumen, dan kerja ringan harian.',
@@ -994,6 +1004,8 @@ const menu = [
       font-variant-numeric: tabular-nums;
     }
     .db-card-harga { font-weight: 600; color: var(--text); }
+    .db-card-disc { color: #dc2626; }
+    :global(html:not([data-theme="light"])) .db-card-disc { color: #f87171; }
     .db-card-rating { color: var(--text-muted); }
 
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
@@ -1109,11 +1121,11 @@ const menu = [
       <div class="db-reviews">
         {reviews.map((l) => (
           <a href={`/review/${l.slug}`} class="db-card">
-            <span class="db-card-kat">{l.kategori}</span>
+            <span class="db-card-kat">{l.kategori}{slugDiscontinued.has(l.slug) && <span class="db-card-disc"> · Discontinued</span>}</span>
             <span class="db-card-nama">{l.nama}</span>
             <span class="db-card-ringkas">{l.ringkasan}</span>
             <span class="db-card-meta">
-              <span class="db-card-harga">{l.harga.trim() === '-' ? 'Harga belum ada' : l.harga}</span>
+              <span class="db-card-harga">{slugDiscontinued.has(l.slug) ? 'Tidak dijual lagi' : tampilHarga(l.harga)}</span>
               <span class="db-card-rating">{l.rating}/5</span>
             </span>
           </a>
