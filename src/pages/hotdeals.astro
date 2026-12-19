@@ -1,124 +1,61 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-/* Sumber data: sheet "Rekomendasi" di LAPTOP_TANPA_LINK_AFFILIATE.xlsx.
-   Hanya berisi laptop yang SUDAH punya halaman review di project.
-   Harga memakai angka "Harga Latest" November 2026, jadi bisa berbeda
-   dengan rentang harga di halaman review — itu memang disengaja. */
+/* Sumber data: "Gabungan Rekomendasi Laptop November-Desember 2026.xlsx"
+   (D:/AstroLaptop/Referensi/Rekomendasi Bulanan). Hanya laptop yang SUDAH punya
+   halaman review dan harganya pasti (gambar carousel atau disebut jelas di video);
+   harga berupa kisaran atau perkiraan tidak dipakai. Harga di sini bisa berbeda
+   dengan harga di halaman review — itu memang disengaja. */
 const deals = [
-  { nama: "Acer Aspire GO 14 i3-1315U", harga: "Rp 8,8 juta", hargaNum: 8.8,
-    kategori: "Budget / Kuliah", merk: "Acer",
-    cpu: "Intel Core i3-1315U (12th Gen, 6 …", gpu: "Intel UHD Graphics (Integrate…", ram: "8 GB DDR4 (upgradeable)", storage: "SSD NVMe",
-    layar: "14 inch, 60 Hz", garansi: "1 Tahun / 3 Tahun Service",
-    catatan: "OHS bawaan dan RAM yang masih bisa di-upgrade, titik masuk termurah ke lini Aspire Go.",
-    slug: "/review/budget/acer-aspire-go-14-i3-1315u",
-    link: "https://tk.tokopedia.com/ZSpduvQgd/" },
-
-  { nama: "Polytron Luxia Ryzen 5 7430U", harga: "Rp 7 - 8 juta", hargaNum: 7.5,
-    kategori: "Budget / Kuliah", merk: "Polytron",
-    cpu: "AMD Ryzen 5 7430U (Zen 3, 6 Core …", gpu: "AMD Radeon Graphics (Integrat…", ram: "8 GB DDR4-3200 single channel…", storage: "256 GB SSD M.2 2242 NVM…",
-    layar: "14\" WUXGA (1920×1200) IPS, 16:10,…", garansi: "2 Tahun · 2 Tahun ADP Plus",
-    catatan: "Dua slot RAM, dua slot SSD, dan ADP Plus 2 tahun yang mencakup pencurian.",
-    slug: "/review/budget/polytron-luxia-r5-7430u",
-    link: "https://tk.tokopedia.com/ZSpdukJUe/" },
-
-  { nama: "Acer Aspire Lite 15 R5-8640HS", harga: "Rp 10 juta", hargaNum: 10.0,
-    kategori: "Produktivitas", merk: "Acer",
-    cpu: "AMD Ryzen 5 8640HS (6 Core, 12 Th…", gpu: "AMD Radeon 760M (Integrated)", ram: "8 GB Soldered + 1 Slot DDR5 (…", storage: "SSD NVMe",
-    layar: "15 inch FHD, 60 Hz", garansi: "1 Tahun / 3 Tahun Service",
-    catatan: "Radeon 760M dengan Passmark Multi-Thread 19.897, numpad dan OHS sudah termasuk.",
-    slug: "/review/produktivitas/acer-aspire-lite-15-r5-8640hs",
-    link: "https://tk.tokopedia.com/ZSpdHBJSx/" },
-
-  { nama: "ASUS ExpertBook PM1403CDA Ryzen 5 150", harga: "Rp 13 juta", hargaNum: 13.0,
-    kategori: "Produktivitas", merk: "ASUS",
-    cpu: "AMD Ryzen 5 150U (Hawk Point, Zen…", gpu: "AMD Radeon 740M (Integrated)", ram: "8/16 GB DDR5 (upgradeable)", storage: "SSD NVMe",
-    layar: "14 inch FHD", garansi: "3 Tahun",
-    catatan: "Garansi 3 tahun, terlama di kelasnya. Harga ini untuk konfigurasi RAM 16 GB.",
-    slug: "/review/produktivitas/asus-expertbook-pm1403cda-r5-150",
-    link: "https://tk.tokopedia.com/ZSpd98PMP/" },
-
-  { nama: "Axioo Hype 7 X8 Ryzen 7 6800H", harga: "Rp 9,8 juta", hargaNum: 9.8,
+  { nama: "Axioo Hype 7 X8 Ryzen 7 6800H", harga: "Rp 9,4 juta", hargaNum: 9.355,
     kategori: "Produktivitas", merk: "Axioo",
     cpu: "AMD Ryzen 7 6800H (8 Core / 16 Th…", gpu: "AMD Radeon 680M (Integrated)", ram: "16 GB (2 slot SO-DIMM, upgrad…", storage: "2 slot SSD (upgradeable)",
     layar: "14\" WUXGA (1920×1200), 60 Hz, asp…", garansi: "1 Tahun · 1 Tahun ADP",
-    catatan: "Dua slot SO-DIMM dan dua slot SSD, jalur upgrade paling lapang di harga ini.",
+    catatan: "Ryzen 7 6800H dengan Radeon 680M, dua slot RAM dan dua slot SSD masih terbuka.",
     slug: "/review/produktivitas/axioo-hype-7-x8-r7-6800h",
     link: "https://tk.tokopedia.com/ZSpdHxPJF/" },
 
-  { nama: "Acer Nitro Lite 16 Core 7 240H RTX 4050", harga: "Rp 16,7 juta", hargaNum: 16.7,
-    kategori: "Gaming", merk: "Acer",
-    cpu: "Intel Core 7 240H", gpu: "NVIDIA GeForce RTX 4050 6 GB …", ram: "16 GB (1 slot SO-DIMM)", storage: "-",
-    layar: "16\" FHD (1920×1080) 180 Hz", garansi: "3 Tahun Servis · 2 Tahun Spar…",
-    catatan: "RTX 4050 6 GB di bodi 16 inch dengan panel 180 Hz.",
-    slug: "/review/gaming/acer-nitro-lite-16-core7-240h-rtx4050",
-    link: "https://tk.tokopedia.com/ZSp8UpQP8/" },
-
-  { nama: "Acer Nitro Lite NL16 Core 5 210H RTX 3050", harga: "Rp 15,9 juta", hargaNum: 15.9,
-    kategori: "Gaming", merk: "Acer",
-    cpu: "Intel Core 5 210H", gpu: "NVIDIA RTX 3050 — TGP 55 W", ram: "8 GB OnBoard + 8 GB SO-DIMM D…", storage: "-",
-    layar: "16\" WUXGA (1920×1200) IPS, 180 Hz…", garansi: "2Y Part · 3Y Servis · 1Y ADP",
-    catatan: "Panel WUXGA 180 Hz 100% sRGB dengan bobot 1,95 kg, ringan untuk 16 inch.",
-    slug: "/review/gaming/acer-nitro-lite-nl16",
-    link: "https://tk.tokopedia.com/ZSp8y2rQ5/" },
-
-  { nama: "Acer Nitro V15 ANV15-42 R7 7445HS RTX 4050", harga: "Rp 17,2 juta", hargaNum: 17.2,
-    kategori: "Gaming", merk: "Acer",
-    cpu: "AMD Ryzen 7 7445HS", gpu: "NVIDIA RTX 4050 — TGP ±60 W /…", ram: "16 GB DDR5 SO-DIMM (Upgradeab…", storage: "-",
-    layar: "15.6\" FHD (1920×1080) IPS, 180 Hz…", garansi: "2Y Part · 3Y Servis · 1Y ADP",
-    catatan: "RAM sudah DDR5 dan cooling 2 fan 3 heatpipe.",
-    slug: "/review/gaming/acer-nitro-v15-anv15-42",
-    link: "https://tk.tokopedia.com/ZSp8y9e9h/" },
-
-  { nama: "Acer Nitro V15 Core 5 210H RTX 3050", harga: "Rp 15,8 juta", hargaNum: 15.8,
-    kategori: "Gaming", merk: "Acer",
-    cpu: "Intel Core 5 210H", gpu: "NVIDIA GeForce RTX 3050 6 GB …", ram: "16 GB (dual slot SO-DIMM, upg…", storage: "-",
-    layar: "15.6\" FHD (1920×1080), 180 Hz", garansi: "3Y Servis · 2Y Part · 1Y ADP",
-    catatan: "Baterai 76 Wh dan dua slot RAM yang keduanya terbuka.",
-    slug: "/review/gaming/acer-nitro-v15-core5-210h-rtx3050",
-    link: "https://tk.tokopedia.com/ZSp8SkhAC/" },
-
-  { nama: "Acer Nitro V15 RTX 5050 i7-13620H", harga: "Rp 20,2 juta", hargaNum: 20.2,
-    kategori: "Gaming", merk: "Acer",
-    cpu: "Intel Core i7-13620H (10 Core / 1…", gpu: "NVIDIA RTX 5050 — TGP ±75 W", ram: "16 GB DDR4 SO-DIMM (Upgradeab…", storage: "-",
-    layar: "15.6\" FHD (1920×1080) IPS, 180 Hz…", garansi: "2Y Part · 3Y Servis · 1Y ADP",
-    catatan: "Varian CPU 10 core dari Nitro V15 RTX 5050, Passmark Multi-Thread 23.398.",
-    slug: "/review/gaming/acer-nitro-v15-5050-i7-13620h",
-    link: "https://tk.tokopedia.com/ZSp8fFwTP/" },
-
-  { nama: "ASUS Gaming V16 V3607VJ Core 5 210H RTX 3050", harga: "Rp 14,9 juta", hargaNum: 14.9,
+  { nama: "ASUS Gaming V16 V3607VJ Core 5 210H RTX 3050", harga: "Rp 13,4 juta", hargaNum: 13.441,
     kategori: "Gaming", merk: "ASUS",
     cpu: "Intel Core 5 210H (8 Core / 12 Th…", gpu: "NVIDIA GeForce RTX 3050 Lapto…", ram: "8 GB DDR5 5600 MHz (1 x 8 GB)", storage: "512 GB PCIe 4.0 NVMe M.…",
     layar: "16\" FHD+ 16:10 (1920×1200), 144 Hz", garansi: "2 Tahun Resmi ASUS Indonesia …",
-    catatan: "Panel 16:10 144 Hz dengan SSD 512 GB PCIe 4.0 bawaan.",
+    catatan: "Laptop RTX 3050 6 GB termurah di daftar ini, panel 16 inch 100% sRGB.",
     slug: "/review/gaming/asus-gaming-v16-v3607vj-core5-210h-rtx3050",
     link: "https://tk.tokopedia.com/ZSpdxu7eP/" },
 
-  { nama: "Gigabyte A16 GA63H-3TH Ryzen 7 260 RTX 5050", harga: "Rp 22 juta", hargaNum: 22.0,
+  { nama: "Axioo Pongo 735 i7-13620H RTX 3050", harga: "Rp 13,5 juta", hargaNum: 13.485,
+    kategori: "Gaming", merk: "Axioo",
+    cpu: "Intel Core i7-13620H (10 Core / 1…", gpu: "NVIDIA GeForce RTX 3050 Lapto…", ram: "16 GB DDR4 3200 MHz SO-DIMM (…", storage: "512 GB SSD M.2 2280 PCI…",
+    layar: "15.6\" FHD (1920×1080) IPS, 144 Hz…", garansi: "3 Tahun Resmi Axioo Indonesia…",
+    catatan: "Core i7-13620H 10 core dengan RTX 3050 6 GB, sebelas port termasuk RJ-45.",
+    slug: "/review/gaming/axioo-pongo-735-rtx3050",
+    link: "https://tk.tokopedia.com/ZSVUSQLfk/" },
+
+  { nama: "Acer Nitro Lite 16 Core 7 240H RTX 4050", harga: "Rp 16,5 juta", hargaNum: 16.499,
+    kategori: "Gaming", merk: "Acer",
+    cpu: "Intel Core 7 240H", gpu: "NVIDIA GeForce RTX 4050 6 GB …", ram: "16 GB (1 slot SO-DIMM)", storage: "-",
+    layar: "16\" FHD (1920×1080) 180 Hz", garansi: "3 Tahun Servis · 2 Tahun Spar…",
+    catatan: "RTX 4050 6 GB di bodi 16 inch dengan panel 180 Hz 100% sRGB.",
+    slug: "/review/gaming/acer-nitro-lite-16-core7-240h-rtx4050",
+    link: "https://tk.tokopedia.com/ZSp8UpQP8/" },
+
+  { nama: "Gigabyte Eagle 16 Ryzen 5 7533HS RTX 4050", harga: "Rp 16,9 juta", hargaNum: 16.9,
     kategori: "Gaming", merk: "Gigabyte",
-    cpu: "AMD Ryzen 7 260 (8 Core / 16 Thre…", gpu: "NVIDIA GeForce RTX 5050 Lapto…", ram: "16 GB DDR5-5600 MHz (1 x 16 G…", storage: "1 TB PCIe 4.0 NVMe M.2 …",
+    cpu: "AMD Ryzen 5 7533HS (6 Core / 12 T…", gpu: "NVIDIA GeForce RTX 4050 Lapto…", ram: "16 GB DDR5-4800 MHz (1 x 16 G…", storage: "512 GB PCIe NVMe M.2 SSD",
     layar: "16\" FHD+ 16:10 (1920×1200), 165 Hz", garansi: "2 Tahun Resmi Gigabyte Indone…",
-    catatan: "SSD 1 TB bawaan dan panel FHD+ 16:10, RTX 5050 Blackwell.",
-    slug: "/review/gaming/gigabyte-a16-ga63h-3th-r7-260-rtx5050",
-    link: "https://tk.tokopedia.com/ZSp85h5gt/" },
+    catatan: "Salah satu RTX 4050 termurah. Tradeoffnya masih memakai satu kipas.",
+    slug: "/review/gaming/gigabyte-eagle-16-r5-7533hs-rtx4050",
+    link: "" },
 
-  { nama: "Lenovo LOQ 15AHP11 R7 250 RTX 5050", harga: "Rp 23 juta", hargaNum: 23.0,
-    kategori: "Gaming", merk: "Lenovo",
-    cpu: "AMD Ryzen AI 7 250", gpu: "NVIDIA RTX 5050 8 GB — TGP 11…", ram: "16 GB DDR5 SO-DIMM (Upgradeab…", storage: "-",
-    layar: "15.6\" WUXGA (1920×1200) IPS, 165 …", garansi: "2 Tahun + ADP",
-    catatan: "Panel WUXGA 165 Hz 100% sRGB dengan RAM DDR5 yang bisa di-upgrade.",
-    slug: "/review/gaming/lenovo-loq-15ahp11",
-    link: "https://tk.tokopedia.com/ZSp8m3DKu/" },
+  { nama: "Axioo Pongo 755AMD R7 255 RTX 5050", harga: "Rp 18 juta", hargaNum: 17.999,
+    kategori: "Gaming", merk: "Axioo",
+    cpu: "AMD Ryzen AI 7 255", gpu: "NVIDIA RTX 5050 8 GB — TGP up…", ram: "16 GB DDR5 SO-DIMM (Upgradeab…", storage: "-",
+    layar: "16\" FHD+ 165 Hz, 100% sRGB", garansi: "-",
+    catatan: "RTX 5050 8 GB sampai TGP 135 W, panel 16 inch 165 Hz 100% sRGB.",
+    slug: "/review/gaming/axioo-pongo-755amd-r7-255-rtx5050",
+    link: "https://tk.tokopedia.com/ZSVUSnmBv/" },
 
-  { nama: "ASUS TUF A16 FA608UM Ryzen AI 7 260 RTX 5060", harga: "Rp 27 juta", hargaNum: 27.0,
-    kategori: "Gaming Kelas Atas", merk: "ASUS",
-    cpu: "AMD Ryzen AI 7 260", gpu: "NVIDIA RTX 5060 8 GB - TGP 11…", ram: "DDR5 SO-DIMM (upgradeable)", storage: "-",
-    layar: "16\" WUXGA (1920x1200) 165 Hz, 100…", garansi: "2 Tahun ADP",
-    catatan: "Baterai 90 Wh, termasuk terbesar di kelas RTX 5060.",
-    slug: "/review/high-gaming/asus-tuf-a16-fa608um-rtx5060",
-    link: "https://tk.tokopedia.com/ZSp8mKMQ8/" },
-
-  { nama: "Axioo Pongo 775 i7-13620H RTX 5070", harga: "Rp 24 juta", hargaNum: 24.0,
+  { nama: "Axioo Pongo 775 i7-13620H RTX 5070", harga: "Rp 24,7 juta", hargaNum: 24.669,
     kategori: "Gaming Kelas Atas", merk: "Axioo",
     cpu: "Intel Core i7-13620H", gpu: "NVIDIA RTX 5070 8 GB - TGP 11…", ram: "DDR5 SO-DIMM (upgradeable)", storage: "-",
     layar: "16\" WQXGA (2560x1600) 180 Hz", garansi: "3 Tahun",
@@ -126,51 +63,51 @@ const deals = [
     slug: "/review/high-gaming/axioo-pongo-775-rtx5070",
     link: "https://tk.tokopedia.com/ZSp8aVEnx/" },
 
-  { nama: "Lenovo Legion 5 15AHP11 Ryzen 7 250 RTX 5050 (Catatan)", harga: "Rp 27 juta", hargaNum: 27.0,
-    kategori: "Gaming Kelas Atas", merk: "Lenovo",
-    cpu: "AMD Ryzen 7 250 (8 Core / 16 Thre…", gpu: "NVIDIA GeForce RTX 5050 Lapto…", ram: "16 GB DDR5-5600 MHz (1 x 16 G…", storage: "512 GB PCIe 4.0 NVMe M.…",
-    layar: "15\" WQXGA (2560×1600), 165 Hz", garansi: "3 Tahun Resmi Lenovo Indonesi…",
-    catatan: "Panel WQXGA 165 Hz dengan garansi resmi 3 tahun.",
-    slug: "/review/high-gaming/lenovo-legion-5-15ahp11-r7-250-rtx5050",
-    link: "https://tk.tokopedia.com/ZSp8uFRk7/" },
+  { nama: "Lenovo LOQ 15AHP11 R7 250 RTX 5050", harga: "Rp 24,9 juta", hargaNum: 24.866,
+    kategori: "Gaming", merk: "Lenovo",
+    cpu: "AMD Ryzen AI 7 250", gpu: "NVIDIA RTX 5050 8 GB — TGP 11…", ram: "16 GB DDR5 SO-DIMM (Upgradeab…", storage: "-",
+    layar: "15.6\" WUXGA (1920×1200) IPS, 165 …", garansi: "2 Tahun + ADP",
+    catatan: "RTX 5050 TGP 115 W dengan adaptor 245 W, panel WUXGA 165 Hz 100% sRGB.",
+    slug: "/review/gaming/lenovo-loq-15ahp11",
+    link: "https://tk.tokopedia.com/ZSp8m3DKu/" },
 
-  { nama: "Lenovo LOQ 15AHP11 Ryzen AI 7 250 RTX 5060", harga: "Rp 25 juta", hargaNum: 25.0,
+  { nama: "Lenovo LOQ 15AHP11 Ryzen AI 7 250 RTX 5060", harga: "Rp 26,3 juta", hargaNum: 26.299,
     kategori: "Gaming Kelas Atas", merk: "Lenovo",
     cpu: "AMD Ryzen AI 7 250", gpu: "NVIDIA RTX 5060 8 GB - TGP 11…", ram: "16 GB DDR5 SO-DIMM (upgradeab…", storage: "-",
     layar: "15\" FHD (1920x1080) 165 Hz, 100% …", garansi: "2 Tahun + ADP",
-    catatan: "RTX 5060 dengan RAM DDR5 upgradeable dan garansi plus ADP.",
+    catatan: "RTX 5060 TGP 115 W dengan RAM DDR5 yang masih bisa di-upgrade.",
     slug: "/review/high-gaming/lenovo-loq-15ahp11-rtx5060",
     link: "https://tk.tokopedia.com/ZSp8mgLsv/" },
 
-  { nama: "Acer Swift 14 OLED Core Ultra 5 226V", harga: "Rp 15,2 juta", hargaNum: 15.2,
-    kategori: "Ultrabook / Mobilitas", merk: "Acer",
-    cpu: "Intel Core Ultra 5 226V (Lunar La…", gpu: "Intel Arc Graphics (Integrate…", ram: "16 GB LPDDR5X (onboard, tidak…", storage: "-",
-    layar: "14\" WUXGA (1920×1200) OLED, 60/90…", garansi: "3 Tahun Servis · 2 Tahun Spar…",
-    catatan: "Panel OLED WUXGA dengan garansi 3 tahun servis.",
-    slug: "/review/ultrabook/acer-swift-14-oled-ultra5-226v",
-    link: "https://tk.tokopedia.com/ZSp8yPFMP/" },
+  { nama: "ASUS TUF A16 FA608UH RTX 5050", harga: "Rp 26,9 juta", hargaNum: 26.9,
+    kategori: "Gaming", merk: "ASUS",
+    cpu: "-", gpu: "NVIDIA RTX 5050 8 GB — TGP ±1…", ram: "DDR5 SO-DIMM (Upgradeable)", storage: "-",
+    layar: "16\" WUXGA (1920×1200) IPS, 165 Hz…", garansi: "-",
+    catatan: "Baterai 90 Wh, termasuk terbesar di kelas RTX 5050. RAM bawaan single channel.",
+    slug: "/review/gaming/asus-tuf-a16-fa608uh-rtx5050",
+    link: "https://tk.tokopedia.com/ZSVrEtTrs/" },
 
-  { nama: "HP ENVY x360 14 Ryzen 7 8840HS", harga: "Rp 26 juta", hargaNum: 26.0,
-    kategori: "Ultrabook / Mobilitas", merk: "HP",
-    cpu: "AMD Ryzen 7 8840HS (8 Core / 16 T…", gpu: "Integrated / iGPU", ram: "32 GB (tipe dan kecepatan tid…", storage: "1 TB PCIe NVMe M.2 SSD",
-    layar: "14\" (2880×1800) OLED, 120 Hz", garansi: "2 Tahun HP Indonesia + ADP",
-    catatan: "RAM 32 GB, SSD 1 TB, dan panel OLED 2.8K 120 Hz dalam bodi convertible.",
-    slug: "/review/ultrabook/hp-envy-x360-14-r7-8840hs",
-    link: "https://tk.tokopedia.com/ZSp8PvSQe/" },
+  { nama: "Acer Predator Helios Neo 16S Ultra 7 255HX RTX 5060", harga: "Rp 28,3 juta", hargaNum: 28.299,
+    kategori: "Gaming Kelas Atas", merk: "Acer",
+    cpu: "Intel Core Ultra 7 255HX", gpu: "NVIDIA RTX 5060 8 GB - TGP 11…", ram: "16 GB (2x8) DDR5 SO-DIMM (upg…", storage: "-",
+    layar: "16\" WQXGA (2560x1600) 240 Hz OLED…", garansi: "3 Tahun + 1 Tahun ADP",
+    catatan: "Core Ultra 7 255HX dengan panel OLED 240 Hz di bodi tipis.",
+    slug: "/review/high-gaming/acer-predator-helios-neo-16s-255hx-rtx5060",
+    link: "https://tk.tokopedia.com/ZSVyb1Qq3/" },
 
-  { nama: "Lenovo IdeaPad Slim 5i Ultra 7 255H", harga: "Rp 21 juta", hargaNum: 21.0,
-    kategori: "Ultrabook / Mobilitas", merk: "Lenovo",
-    cpu: "Intel Core Ultra 7 255H", gpu: "Integrated / iGPU (tidak terc…", ram: "DDR5 SO-DIMM (upgradeable)", storage: "-",
-    layar: "14\" WUXGA OLED", garansi: "2Y ADP",
-    catatan: "Varian CPU tertinggi di trio Slim 5, panel WUXGA OLED.",
-    slug: "/review/ultrabook/lenovo-ideapad-slim5i-ultra7-255h",
-    link: "https://tk.tokopedia.com/ZSVfhH3fL/" },
+  { nama: "Lenovo Legion 5 15AHP11 Ryzen 7 250 RTX 5050 (Catatan)", harga: "Rp 28,8 juta", hargaNum: 28.8,
+    kategori: "Gaming Kelas Atas", merk: "Lenovo",
+    cpu: "AMD Ryzen 7 250 (8 Core / 16 Thre…", gpu: "NVIDIA GeForce RTX 5050 Lapto…", ram: "16 GB DDR5-5600 MHz (1 x 16 G…", storage: "512 GB PCIe 4.0 NVMe M.…",
+    layar: "15\" WQXGA (2560×1600), 165 Hz", garansi: "3 Tahun Resmi Lenovo Indonesi…",
+    catatan: "Bodi 1,87 kg dengan garansi resmi 3 tahun. RAM bawaan perlu ditambah.",
+    slug: "/review/high-gaming/lenovo-legion-5-15ahp11-r7-250-rtx5050",
+    link: "https://tk.tokopedia.com/ZSp8uFRk7/" },
 ];
 
 const totalLink = deals.filter(d => d.link).length;
 ---
 
-<BaseLayout title="Hot Deals" description="Rekomendasi laptop terbaik bulan November 2026 dengan harga terbaru dan link pembelian langsung.">
+<BaseLayout title="Hot Deals" description="Rekomendasi laptop terbaik bulan Desember 2026 dengan harga terbaru dan link pembelian langsung.">
   <style>
     .page-header {
       margin-bottom: 28px;
@@ -292,12 +229,12 @@ const totalLink = deals.filter(d => d.link).length;
   </style>
 
   <div class="page-header">
-    <h1>🔥 Hot Deals November 2026</h1>
-    <p>Rekomendasi laptop pilihan bulan ini dengan harga terbaru November 2026, langsung terhubung ke halaman pembelian.</p>
+    <h1>🔥 Hot Deals Desember 2026</h1>
+    <p>Rekomendasi laptop pilihan bulan ini dengan harga terbaru Desember 2026, langsung terhubung ke halaman pembelian.</p>
   </div>
 
   <div class="meta-bar">
-    <span class="badge-periode">Periode November 2026</span>
+    <span class="badge-periode">Periode Desember 2026</span>
     <span><strong>{deals.length}</strong> laptop rekomendasi</span>
     <span><strong>{totalLink}</strong> siap dibeli</span>
     <span>Harga Rp {Math.min(...deals.map(d => d.hargaNum))} – {Math.max(...deals.map(d => d.hargaNum))} juta</span>
@@ -334,7 +271,7 @@ const totalLink = deals.filter(d => d.link).length;
   </div>
 
   <div class="disclaimer-box">
-    <strong>Catatan.</strong> Harga di halaman ini adalah harga terbaru November 2026 dan bisa berbeda
+    <strong>Catatan.</strong> Harga di halaman ini adalah harga terbaru Desember 2026 dan bisa berbeda
     dengan rentang harga di halaman review, karena review memakai kisaran harga pasar sepanjang tahun.
     Harga juga berubah tergantung toko, waktu, dan promo yang sedang berjalan.
     Tautan pembelian merupakan tautan afiliasi, jadi AstroLaptop bisa memperoleh komisi
